@@ -23,6 +23,7 @@ import {
   filterProjects,
   generateIntroParticles,
   normalizeAngleDeg,
+  paginateProjects,
   parseContactDeliveryResponse,
   projectParticle,
   samplePortraitParticlesFromRgba,
@@ -32,39 +33,78 @@ import {
   type WarpParticle,
 } from './portfolioLogic';
 
-test('filterProjects returns all 5 projects or narrows by category', () => {
-  assert.equal(filterProjects(PROJECTS, 'all').length, 5);
+test('filterProjects and paginateProjects return 5 preview projects initially and all 8 when expanded', () => {
+  const all = filterProjects(PROJECTS, 'all');
+  assert.equal(all.length, 8);
+  assert.equal(filterProjects(PROJECTS, 'ai-systems').length, 3);
   assert.equal(filterProjects(PROJECTS, 'analytics').length, 3);
   assert.equal(filterProjects(PROJECTS, 'robotics').length, 2);
+
+  const byId = new Map(all.map((p) => [p.id, p]));
+  assert.equal(byId.get('slicktrace-2')?.repoUrl, 'https://github.com/vishnu7443/traceeX');
+  assert.equal(
+    byId.get('vector-assurance')?.repoUrl,
+    'https://github.com/vishnu7443/vector_enhance'
+  );
+  assert.equal(byId.get('ksp-copsight')?.repoUrl, 'https://github.com/vishnu7443/copSight');
+  assert.equal(
+    byId.get('global-superstore')?.repoUrl,
+    'https://github.com/Yadhusurya/Global-Superstore-Dashboard_Power-BI'
+  );
+  assert.equal(
+    byId.get('ecommerce-executive')?.repoUrl,
+    'https://github.com/Yadhusurya/E-commerce-Analysis_Hackathon_Report'
+  );
+
+  const previewAll = paginateProjects(PROJECTS, 'all', false, 5);
+  assert.equal(previewAll.items.length, 5);
+  assert.equal(previewAll.totalMatching, 8);
+  assert.equal(previewAll.hasMore, true);
+
+  const expandedAll = paginateProjects(PROJECTS, 'all', true, 5);
+  assert.equal(expandedAll.items.length, 8);
+  assert.equal(expandedAll.hasMore, false);
+
+  const aiOnly = paginateProjects(PROJECTS, 'ai-systems', false, 5);
+  assert.equal(aiOnly.items.length, 3);
+  assert.equal(aiOnly.hasMore, false);
 });
 
-test('filterCertifications paginates and filters all 35 certifications accurately', () => {
+test('filterCertifications paginates and filters all 37 certifications accurately', () => {
   const initialAll = filterCertifications(CERTIFICATIONS, 'all', false, 6);
-  assert.equal(initialAll.totalMatching, 35);
+  assert.equal(initialAll.totalMatching, 37);
   assert.equal(initialAll.items.length, 6);
   assert.equal(initialAll.hasMore, true);
 
   const expandedAll = filterCertifications(CERTIFICATIONS, 'all', true, 6);
-  assert.equal(expandedAll.items.length, 35);
+  assert.equal(expandedAll.items.length, 37);
   assert.equal(expandedAll.hasMore, false);
 
   const hackathons = filterCertifications(CERTIFICATIONS, 'hackathons', false, 6);
-  assert.equal(hackathons.totalMatching, 8);
+  assert.equal(hackathons.totalMatching, 9);
   assert.equal(hackathons.hasMore, true);
 
   const analytics = filterCertifications(CERTIFICATIONS, 'analytics', true, 6);
   assert.equal(analytics.totalMatching, 10);
 
   const engineering = filterCertifications(CERTIFICATIONS, 'engineering', true, 6);
-  assert.equal(engineering.totalMatching, 17);
+  assert.equal(engineering.totalMatching, 18);
 });
 
 test('all certificate mappings are unique, type-accurate, and exist on disk under public/', () => {
   const { validCount, issues } = validateCertificateMappings(CERTIFICATIONS);
   assert.deepEqual(issues, []);
-  assert.equal(validCount, 35);
+  assert.equal(validCount, 37);
 
   const byId = new Map(CERTIFICATIONS.map((c) => [c.id, c]));
+  assert.equal(
+    byId.get('karnataka-police-datathon')?.certificateUrl,
+    '/assets/aistudio/Karnataka_State_Police_Datathon_895dc2e1.pdf'
+  );
+  assert.equal(
+    byId.get('cisco-packet-tracer')?.certificateUrl,
+    '/assets/aistudio/YADHUSURYA_R-2403713810421178_CISCO__1__2cfe5dbf.pdf'
+  );
   assert.equal(
     byId.get('adobe-hack')?.certificateUrl,
     '/assets/aistudio/Adobe_hackathon_b472b6a7.pdf'

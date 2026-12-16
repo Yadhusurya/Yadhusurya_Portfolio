@@ -60,10 +60,10 @@ export default function CertificationsSection() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-400 lg:text-lg">
             {CERTIFICATIONS.length} industry certifications, workshops, and
-            national hackathon credentials across Oracle, Microsoft Learn, IIT
-            Bombay, NIT Tiruchirappalli, Infosys Springboard, MATLAB, NPTEL, and
-            MLH. Select any credential card to open the verified certificate in
-            a new tab.
+            national hackathon credentials across Cisco Networking Academy,
+            Oracle, Microsoft Learn, IIT Bombay, NIT Tiruchirappalli, Infosys
+            Springboard, MATLAB, NPTEL, and MLH. Select any credential card to
+            open the verified certificate in a new tab.
           </p>
 
           <div

@@ -1,4 +1,4 @@
-export type ProjectCategory = 'all' | 'analytics' | 'robotics';
+export type ProjectCategory = 'all' | 'ai-systems' | 'analytics' | 'robotics';
 
 export interface ProjectItem {
   id: string;
@@ -11,12 +11,16 @@ export interface ProjectItem {
   summary: string;
   impactPoints: string[];
   visualType:
+    | 'slicktrace'
+    | 'vector'
+    | 'copsight'
     | 'superstore'
     | 'blinkit'
     | 'ecommerce'
     | 'braking-hardware'
     | 'sih-webapp';
   featuredSpan?: boolean;
+  repoUrl?: string;
   metrics: { label: string; value: string }[];
 }
 
@@ -96,21 +100,108 @@ export const HERO_STATS = [
   },
   {
     id: 'projects',
-    value: '05',
+    value: '08',
     suffix: '+',
-    label: 'BI & Robotics Systems Built',
-    context: 'Power BI · ROS · Embedded IoT',
+    label: 'AI, BI & Robotics Systems Built',
+    context: 'Digital Twins · Agentic AI · Power BI · ROS',
   },
   {
     id: 'certs',
-    value: '35',
+    value: '37',
     suffix: '+',
     label: 'Certifications & Hackathons',
-    context: 'Oracle · Microsoft · IIT Bombay · NIT Trichy · Infosys',
+    context: 'Cisco · Oracle · Microsoft · IIT Bombay · NIT Trichy · Infosys',
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'slicktrace-2',
+    title: 'SLICKTRACE 2.0 — Forensic Maritime Digital Twin',
+    shortTitle: 'SLICKTRACE 2.0',
+    category: 'ai-systems',
+    categoryLabel: 'Forensic Digital Twin',
+    stack: [
+      'Digital Twin',
+      'Monte Carlo Simulation',
+      'AIS/SAR Telemetry',
+      'SHA-256',
+    ],
+    year: 'SIH 2026',
+    summary:
+      'Built a court-admissible maritime digital twin using Monte Carlo oil dispersion modeling and SHA-256 Merkle chain-of-custody envelopes for oil spill attribution.',
+    impactPoints: [
+      'Simulated probabilistic hydrocarbon drift trajectories via Monte Carlo oil dispersion modeling fused with live AIS/SAR maritime telemetry.',
+      'Sealed evidentiary telemetry and simulation outputs inside tamper-evident SHA-256 Merkle chain-of-custody envelopes for court-admissible spill attribution.',
+      'Unified satellite radar slick footprints with vessel track forensics to pinpoint high-probability source vessels.',
+    ],
+    visualType: 'slicktrace',
+    repoUrl: 'https://github.com/vishnu7443/traceeX',
+    metrics: [
+      { label: 'Simulation', value: 'Monte Carlo' },
+      { label: 'Telemetry', value: 'AIS / SAR' },
+      { label: 'Integrity', value: 'SHA-256 Merkle' },
+    ],
+  },
+  {
+    id: 'vector-assurance',
+    title: 'Vector — AI Decision Intelligence & Assurance Platform',
+    shortTitle: 'Vector AI Assurance',
+    category: 'ai-systems',
+    categoryLabel: 'AI Decision Assurance',
+    stack: [
+      'FastAPI',
+      'React.js',
+      'Kubernetes',
+      'Prometheus',
+      'Scikit-learn',
+      'PostgreSQL',
+    ],
+    year: 'NITT Hackathon 2026',
+    summary:
+      'Engineered a decision assurance layer that validates autonomous cloud actions via risk scoring, policy checks, and digital twin simulation before production execution.',
+    impactPoints: [
+      'Built a pre-execution assurance pipeline in FastAPI and Scikit-learn that evaluates autonomous Kubernetes actions with ML risk scoring and policy guardrails.',
+      'Integrated Prometheus observability metrics and a digital twin sandbox to dry-run and verify cloud remediation actions prior to production rollout.',
+      'Persisted decision lineage, simulation outcomes, and operator approvals in PostgreSQL with a React.js governance console.',
+    ],
+    visualType: 'vector',
+    repoUrl: 'https://github.com/vishnu7443/vector_enhance',
+    metrics: [
+      { label: 'Guardrails', value: 'Risk & Policy' },
+      { label: 'Orchestration', value: 'Kubernetes' },
+      { label: 'Verification', value: 'Digital Twin' },
+    ],
+  },
+  {
+    id: 'ksp-copsight',
+    title: 'KSP-CopSight — Agentic AI Police Operations Manager',
+    shortTitle: 'KSP-CopSight',
+    category: 'ai-systems',
+    categoryLabel: 'Agentic AI & GIS',
+    stack: [
+      'FastAPI',
+      'Multi-Agent AI',
+      'React + TypeScript',
+      'Leaflet GIS',
+      'Docker',
+    ],
+    year: 'Datathon 2026',
+    summary:
+      'Developed a multi-agent police operations platform featuring natural-language spatial FIR querying, automated FIR summarization, and RBAC-protected audit logs.',
+    impactPoints: [
+      'Orchestrated specialized multi-agent AI workflows on FastAPI for natural-language spatial FIR querying and instant automated FIR summarization.',
+      'Visualized live crime clusters, jurisdiction boundaries, and geo-filtered incident records on an interactive React + TypeScript Leaflet GIS map.',
+      'Containerized the platform with Docker and enforced role-based access control (RBAC) with immutable audit logs for operational accountability.',
+    ],
+    visualType: 'copsight',
+    repoUrl: 'https://github.com/vishnu7443/copSight',
+    metrics: [
+      { label: 'Intelligence', value: 'Multi-Agent AI' },
+      { label: 'Spatial Engine', value: 'Leaflet GIS' },
+      { label: 'Governance', value: 'RBAC & Audit' },
+    ],
+  },
   {
     id: 'global-superstore',
     title: 'Global Superstore Sales & Profit Performance Dashboard',
@@ -127,6 +218,7 @@ export const PROJECTS: ProjectItem[] = [
       'Enabled interactive drill-through filtering for executive decision support across Consumer, Corporate, and Home Office tiers.',
     ],
     visualType: 'superstore',
+    repoUrl: 'https://github.com/Yadhusurya/Global-Superstore-Dashboard_Power-BI',
     metrics: [
       { label: 'Time Horizon', value: '4 Years' },
       { label: 'Segments', value: '3 Core Tiers' },
@@ -171,6 +263,7 @@ export const PROJECTS: ProjectItem[] = [
       'Synthesized operational bottlenecks into clear executive visual narratives.',
     ],
     visualType: 'ecommerce',
+    repoUrl: 'https://github.com/Yadhusurya/E-commerce-Analysis_Hackathon_Report',
     metrics: [
       { label: 'Architecture', value: 'Multi-Page' },
       { label: 'Dimensions', value: 'Sellers & Geo' },
@@ -370,6 +463,16 @@ export const ARSENAL_TOOLS: ArsenalTool[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
+    id: 'karnataka-police-datathon',
+    title: 'Karnataka State Police Datathon 2026 Participation',
+    issuer: 'Karnataka State Police (Government of Karnataka) · Hack2skill',
+    year: '2026',
+    category: 'hackathons',
+    certificateUrl:
+      '/assets/aistudio/Karnataka_State_Police_Datathon_895dc2e1.pdf',
+    certificateType: 'pdf',
+  },
+  {
     id: 'nit-trichy-hackathon',
     title: '36-Hour National Level Hackathon Participation',
     issuer: 'TATA Centre for AI & ML, NIT Tiruchirappalli (TCS Foundation)',
@@ -534,6 +637,16 @@ export const CERTIFICATIONS: CertificationItem[] = [
     certificateType: 'pdf',
   },
   {
+    id: 'cisco-packet-tracer',
+    title: 'Getting Started with Cisco Packet Tracer',
+    issuer: 'Cisco Networking Academy · Sri Ramakrishna Institute of Technology',
+    year: '2026',
+    category: 'engineering',
+    certificateUrl:
+      '/assets/aistudio/YADHUSURYA_R-2403713810421178_CISCO__1__2cfe5dbf.pdf',
+    certificateType: 'pdf',
+  },
+  {
     id: 'oracle-java',
     title: 'Java Certified Foundations Associate',
     issuer: 'Oracle University',
@@ -693,5 +806,5 @@ export const ACHIEVEMENTS: string[] = [
   'Completed two Data Analytics internships (Placemantra, TechnoCovai Software) delivering Power BI-driven business insights.',
   'Developed an interactive Global Superstore Sales & Profit Performance Dashboard using Power BI to visualize retail trends and customer segments.',
   'Designed end-to-end UI/UX for a Smart India Hackathon (SIH) embedded systems and IoT project.',
-  'Completed 35+ technical certifications, hands-on workshops, and national/global hackathons across programming, analytics, cloud, and AI.',
+  'Completed 37+ technical certifications, hands-on workshops, and national/global hackathons across programming, networking, analytics, cloud, and AI.',
 ];

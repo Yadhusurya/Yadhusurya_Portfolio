@@ -1,26 +1,53 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   PROJECTS,
   type ProjectCategory,
   type ProjectItem,
 } from '../data/resumeData';
-import { filterProjects } from '../utils/portfolioLogic';
+import { paginateProjects } from '../utils/portfolioLogic';
 import ProjectVisual from './ProjectVisuals';
 
 const FILTER_OPTIONS: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'All (5)' },
-  { id: 'analytics', label: 'Power BI & Analytics (3)' },
-  { id: 'robotics', label: 'Robotics & IoT (2)' },
+  { id: 'all', label: `All (${PROJECTS.length})` },
+  {
+    id: 'ai-systems',
+    label: `AI & Digital Twins (${PROJECTS.filter((p) => p.category === 'ai-systems').length})`,
+  },
+  {
+    id: 'analytics',
+    label: `Power BI & Analytics (${PROJECTS.filter((p) => p.category === 'analytics').length})`,
+  },
+  {
+    id: 'robotics',
+    label: `Robotics & IoT (${PROJECTS.filter((p) => p.category === 'robotics').length})`,
+  },
 ];
+
+const INITIAL_PROJECT_LIMIT = 5;
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('all');
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const visibleProjects = filterProjects(PROJECTS, activeFilter);
+  const {
+    items: visibleProjects,
+    totalMatching,
+    hasMore,
+  } = paginateProjects(
+    PROJECTS,
+    activeFilter,
+    showAllProjects,
+    INITIAL_PROJECT_LIMIT
+  );
+
+  const handleFilterChange = (category: ProjectCategory) => {
+    setActiveFilter(category);
+    setShowAllProjects(false);
+  };
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -36,7 +63,7 @@ export default function ProjectsSection() {
   const gridClass =
     activeFilter === 'all'
       ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-6'
-      : activeFilter === 'analytics'
+      : activeFilter === 'analytics' || activeFilter === 'ai-systems'
         ? 'grid-cols-1 md:grid-cols-3'
         : 'grid-cols-1 md:grid-cols-2';
 
@@ -141,6 +168,18 @@ export default function ProjectsSection() {
                       >
                         Close
                       </button>
+                      {selectedProject.repoUrl && (
+                        <a
+                          href={selectedProject.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${selectedProject.shortTitle} GitHub repository in a new tab`}
+                          className="ios-gloss-icon inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[13px] px-5 py-2 text-xs font-semibold text-[#FF4D63] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EF233C]/55 hover:text-[#FF6B7F]"
+                        >
+                          <span>More Details</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
                       <a
                         href="#contact"
                         onClick={() => setSelectedProject(null)}
@@ -180,8 +219,9 @@ export default function ProjectsSection() {
             PROJECT<span className="text-[#EF233C]">S</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-400 lg:text-lg">
-            Interactive Power BI executive intelligence dashboards, autonomous
-            braking hardware, and Smart India Hackathon interface systems.
+            Forensic digital twins, agentic AI &amp; cloud assurance platforms,
+            interactive Power BI executive dashboards, and autonomous robotics
+            systems.
           </p>
 
           {/* Separate curved filter tiles */}
@@ -197,7 +237,7 @@ export default function ProjectsSection() {
                   key={option.id}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setActiveFilter(option.id)}
+                  onClick={() => handleFilterChange(option.id)}
                   className={`min-h-[46px] rounded-2xl border px-6 py-3 text-xs font-semibold transition-all duration-200 sm:text-sm whitespace-nowrap shrink-0 ${
                     isSelected
                       ? '-translate-y-0.5 border-[#FF5266]/80 bg-gradient-to-br from-[#EF233C] to-[#D91632] text-white shadow-[0_8px_28px_rgba(239,35,60,0.48)]'
@@ -217,11 +257,15 @@ export default function ProjectsSection() {
           className={`perspective-stage mt-12 grid gap-7 lg:mt-14 lg:gap-8 ${gridClass}`}
         >
           {visibleProjects.map((project, index) => {
+            const isBalancedTwoTail =
+              activeFilter === 'all' &&
+              visibleProjects.length % 3 === 2 &&
+              index >= visibleProjects.length - 2;
             const spanClass =
               activeFilter === 'all'
-                ? index < 3
-                  ? 'lg:col-span-2'
-                  : 'lg:col-span-3'
+                ? isBalancedTwoTail
+                  ? 'lg:col-span-3'
+                  : 'lg:col-span-2'
                 : '';
 
             const initialRotateY = (index - (visibleProjects.length - 1) / 2) * -12;
@@ -258,7 +302,7 @@ export default function ProjectsSection() {
                   type="button"
                   onClick={() => setSelectedProject(project)}
                   aria-label={`Inspect ${project.title}`}
-                  className="relative z-10 flex h-full w-full flex-col text-left focus-visible:outline-none"
+                  className="relative z-10 flex flex-1 w-full flex-col text-left focus-visible:outline-none"
                 >
                   {/* Visual preview with crisp hover zoom */}
                   <div className="relative w-full overflow-hidden border-b border-white/[0.08]">
@@ -268,7 +312,7 @@ export default function ProjectsSection() {
                   </div>
 
                   {/* Card body (zero-pill unboxed metadata with dot separators) */}
-                  <div className="flex flex-1 flex-col justify-between p-6 lg:p-8">
+                  <div className="flex flex-1 flex-col justify-between p-6 pb-4 lg:p-8 lg:pb-5">
                     <div>
                       <div className="flex items-center justify-between gap-3 text-xs text-zinc-400 lg:text-sm">
                         <span className="font-medium text-[#FF5266]">
@@ -288,21 +332,71 @@ export default function ProjectsSection() {
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/[0.07] pt-4">
-                      <p className="truncate text-xs text-zinc-400 lg:text-sm">
-                        {project.stack.join(' · ')}
-                      </p>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors group-hover:text-[#FF5266] lg:text-sm">
-                        <span>Details</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                    </div>
+                    <p className="mt-5 truncate text-xs text-zinc-400 lg:text-sm">
+                      {project.stack.join(' · ')}
+                    </p>
                   </div>
                 </button>
+
+                {/* Separate card action footer (valid sibling controls, zero nested interactive tags) */}
+                <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/[0.07] px-6 py-4 lg:px-8">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    aria-label={`View overview for ${project.shortTitle}`}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 transition-colors hover:text-white whitespace-nowrap shrink-0 lg:text-sm"
+                  >
+                    <span>Overview</span>
+                  </button>
+
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid={`project-repo-link-${project.id}`}
+                      aria-label={`More Details: open ${project.shortTitle} GitHub repository in a new tab`}
+                      className="ios-gloss-icon inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[12px] px-3.5 py-1.5 text-xs font-semibold text-[#FF4D63] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EF233C]/55 hover:text-[#FF6B7F]"
+                    >
+                      <span>More Details</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      aria-label={`Inspect ${project.shortTitle} details`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors group-hover:text-[#FF5266] lg:text-sm"
+                    >
+                      <span>Details</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               </motion.article>
             );
           })}
         </div>
+
+        {totalMatching > INITIAL_PROJECT_LIMIT && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllProjects((prev) => !prev)}
+              aria-expanded={!hasMore}
+              className="ios-notification-glass inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-2xl px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap"
+            >
+              <span className="relative z-10 inline-flex items-center gap-2">
+                <span>{hasMore ? 'View More' : 'View Less'}</span>
+                {hasMore ? (
+                  <ChevronDown className="h-4 w-4 text-[#FF4D63]" aria-hidden="true" />
+                ) : (
+                  <ChevronUp className="h-4 w-4 text-[#FF4D63]" aria-hidden="true" />
+                )}
+              </span>
+            </button>
+          </div>
+        )}
       </div>
 
       {modalNode}

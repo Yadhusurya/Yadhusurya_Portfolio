@@ -70,7 +70,7 @@ const DISCIPLINE_MODES: DisciplineMode[] = [
     metrics: [
       { label: 'Academic', value: '8.5 CGPA' },
       { label: 'Showcase', value: 'SIH Web App' },
-      { label: 'Credentials', value: '35+ Certs' },
+      { label: 'Credentials', value: '37+ Certs' },
     ],
     stack: ['UI/UX Design', 'Python', 'C / C++', 'Prototyping', 'Team Lead'],
   },

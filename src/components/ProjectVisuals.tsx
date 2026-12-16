@@ -12,6 +12,243 @@ export default function ProjectVisual({
   const heightClass = expanded ? 'h-52 sm:h-64' : 'h-52 sm:h-56 lg:h-64';
 
   switch (visualType) {
+    case 'slicktrace':
+      return (
+        <div
+          className={`relative w-full overflow-hidden bg-[#08080D] ${heightClass}`}
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_68%_38%,rgba(239,35,60,0.24),transparent_60%)]"
+          />
+          <svg
+            viewBox="0 0 420 220"
+            role="img"
+            aria-label="SLICKTRACE 2.0 maritime digital twin oil dispersion simulation and SHA-256 Merkle chain preview"
+            className="relative z-10 h-full w-full"
+          >
+            {/* Maritime coordinate grid */}
+            {[44, 82, 120, 158].map((y) => (
+              <line
+                key={`h-${y}`}
+                x1="22"
+                y1={y}
+                x2="398"
+                y2={y}
+                stroke="rgba(255,255,255,0.06)"
+                strokeDasharray="3 4"
+              />
+            ))}
+            {[84, 156, 228, 300, 372].map((x) => (
+              <line
+                key={`v-${x}`}
+                x1={x}
+                y1="20"
+                x2={x}
+                y2="168"
+                stroke="rgba(255,255,255,0.05)"
+                strokeDasharray="3 4"
+              />
+            ))}
+
+            {/* Top telemetry badges */}
+            <rect x="24" y="16" width="122" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" />
+            <text x="34" y="33" fill="#E4E4E7" fontSize="8.5" fontWeight="700" fontFamily="var(--font-sans)">
+              AIS / SAR TELEMETRY
+            </text>
+
+            <rect x="266" y="16" width="130" height="28" rx="6" fill="rgba(239,35,60,0.14)" stroke="rgba(239,35,60,0.42)" />
+            <text x="331" y="33" textAnchor="middle" fill="#FCA5A5" fontSize="8.5" fontWeight="700" fontFamily="var(--font-sans)">
+              MONTE CARLO DRIFT
+            </text>
+
+            {/* Probabilistic oil slick dispersion plume */}
+            <ellipse
+              cx="236"
+              cy="104"
+              rx="108"
+              ry="38"
+              transform="rotate(-14 236 104)"
+              fill="rgba(239,35,60,0.10)"
+              stroke="rgba(239,35,60,0.34)"
+              strokeDasharray="4 3"
+            />
+            <ellipse
+              cx="222"
+              cy="108"
+              rx="74"
+              ry="24"
+              transform="rotate(-14 222 108)"
+              fill="rgba(239,35,60,0.22)"
+              stroke="rgba(255,82,102,0.55)"
+            />
+            <ellipse
+              cx="206"
+              cy="112"
+              rx="38"
+              ry="13"
+              transform="rotate(-14 206 112)"
+              fill="rgba(255,107,74,0.42)"
+            />
+
+            {/* Vessel trajectory & attribution vector */}
+            <path
+              d="M 52 144 C 98 134, 146 126, 198 114 C 242 104, 286 92, 344 74"
+              fill="none"
+              stroke="#FF8A65"
+              strokeWidth="2"
+              strokeDasharray="5 3"
+            />
+            <circle cx="198" cy="114" r="5" fill="#EF233C" stroke="#FFFFFF" strokeWidth="1.5" />
+            <circle cx="198" cy="114" r="12" fill="none" stroke="rgba(239,35,60,0.55)" />
+            <polygon points="348,72 337,71 341,79" fill="#FFFFFF" />
+            <text x="54" y="134" fill="#A1A1AA" fontSize="8" fontFamily="var(--font-sans)">
+              VESSEL TRACK #04
+            </text>
+
+            {/* Bottom SHA-256 Merkle chain-of-custody envelope bar */}
+            <rect x="24" y="172" width="372" height="32" rx="7" fill="rgba(16,12,18,0.9)" stroke="rgba(255,255,255,0.1)" />
+            <rect x="32" y="180" width="96" height="16" rx="4" fill="rgba(239,35,60,0.22)" stroke="rgba(239,35,60,0.45)" />
+            <text x="80" y="191" textAnchor="middle" fill="#FFFFFF" fontSize="7.5" fontWeight="700" fontFamily="var(--font-sans)">
+              SHA-256 MERKLE
+            </text>
+            <text x="142" y="191" fill="#D4D4D8" fontSize="8" fontFamily="var(--font-sans)">
+              CHAIN-OF-CUSTODY ENVELOPE
+            </text>
+            <text x="384" y="191" textAnchor="end" fill="#4ADE80" fontSize="8" fontWeight="700" fontFamily="var(--font-sans)">
+              VERIFIED
+            </text>
+          </svg>
+        </div>
+      );
+
+    case 'vector':
+      return (
+        <div
+          className={`relative w-full overflow-hidden bg-[#09080E] ${heightClass}`}
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(239,35,60,0.24),transparent_58%)]"
+          />
+          <svg
+            viewBox="0 0 420 220"
+            role="img"
+            aria-label="Vector AI decision intelligence risk scoring, policy checks, and digital twin cloud assurance pipeline"
+            className="relative z-10 h-full w-full"
+          >
+            {/* Header strip */}
+            <rect x="24" y="16" width="372" height="24" rx="5" fill="rgba(255,255,255,0.04)" />
+            <text x="36" y="31" fill="#FFFFFF" fontSize="8.5" fontWeight="700" fontFamily="var(--font-sans)">
+              DECISION ASSURANCE LAYER
+            </text>
+            <text x="384" y="31" textAnchor="end" fill="#FF5266" fontSize="8" fontWeight="600" fontFamily="var(--font-sans)">
+              K8S · PROMETHEUS · FASTAPI
+            </text>
+
+            {/* Pipeline connectors */}
+            <line x1="112" y1="88" x2="146" y2="88" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+            <line x1="234" y1="88" x2="268" y2="88" stroke="rgba(239,35,60,0.65)" strokeWidth="1.8" />
+            <line x1="356" y1="88" x2="386" y2="88" stroke="#EF233C" strokeWidth="1.8" />
+
+            {/* Gate 1: Risk Scoring */}
+            <rect x="24" y="58" width="88" height="60" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" />
+            <text x="68" y="79" textAnchor="middle" fill="#A1A1AA" fontSize="7.5" fontFamily="var(--font-sans)">ML GATE</text>
+            <text x="68" y="95" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700" fontFamily="var(--font-sans)">RISK SCORE</text>
+            <text x="68" y="109" textAnchor="middle" fill="#FF8A65" fontSize="8" fontFamily="var(--font-sans)">Scikit-learn</text>
+
+            {/* Gate 2: Policy & Twin */}
+            <rect x="146" y="54" width="88" height="68" rx="8" fill="rgba(239,35,60,0.16)" stroke="#EF233C" strokeWidth="1.4" />
+            <text x="190" y="76" textAnchor="middle" fill="#FCA5A5" fontSize="7.5" fontFamily="var(--font-sans)">SANDBOX</text>
+            <text x="190" y="92" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700" fontFamily="var(--font-sans)">TWIN SIM</text>
+            <text x="190" y="108" textAnchor="middle" fill="#E4E4E7" fontSize="8" fontFamily="var(--font-sans)">Policy Check</text>
+
+            {/* Gate 3: Production Execute */}
+            <rect x="268" y="58" width="92" height="60" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(74,222,128,0.45)" />
+            <text x="314" y="79" textAnchor="middle" fill="#86EFAC" fontSize="7.5" fontFamily="var(--font-sans)">ASSURED</text>
+            <text x="314" y="95" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700" fontFamily="var(--font-sans)">K8S ACTION</text>
+            <text x="314" y="109" textAnchor="middle" fill="#A1A1AA" fontSize="8" fontFamily="var(--font-sans)">Safe Rollout</text>
+
+            {/* Bottom Prometheus Telemetry & Audit panel */}
+            <rect x="24" y="138" width="234" height="64" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.09)" />
+            <text x="36" y="155" fill="#A1A1AA" fontSize="8" fontFamily="var(--font-sans)">PROMETHEUS RISK TELEMETRY</text>
+            <path
+              d="M 36 188 L 68 182 L 98 186 L 130 172 L 162 178 L 194 166 L 244 162"
+              fill="none"
+              stroke="#FF3B52"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+
+            <rect x="270" y="138" width="126" height="64" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.09)" />
+            <text x="282" y="156" fill="#A1A1AA" fontSize="8" fontFamily="var(--font-sans)">POSTGRESQL LOG</text>
+            <text x="282" y="176" fill="#FFFFFF" fontSize="11" fontWeight="700" fontFamily="var(--font-sans)">Policy Passed</text>
+            <text x="282" y="191" fill="#FCA5A5" fontSize="8" fontFamily="var(--font-sans)">Pre-Exec Verified</text>
+          </svg>
+        </div>
+      );
+
+    case 'copsight':
+      return (
+        <div
+          className={`relative w-full overflow-hidden bg-[#08070C] ${heightClass}`}
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_35%_55%,rgba(239,35,60,0.22),transparent_62%)]"
+          />
+          <svg
+            viewBox="0 0 420 220"
+            role="img"
+            aria-label="KSP-CopSight agentic AI police operations GIS map, FIR summarization, and RBAC audit preview"
+            className="relative z-10 h-full w-full"
+          >
+            {/* Left Leaflet GIS Tactical Map Frame */}
+            <rect x="24" y="18" width="218" height="184" rx="10" fill="rgba(15,12,18,0.92)" stroke="rgba(255,255,255,0.12)" />
+            {/* Map grid lines / roads */}
+            <path d="M 34 68 L 232 54 M 34 116 L 232 128 M 96 28 L 82 192 M 168 28 L 182 192" stroke="rgba(255,255,255,0.08)" strokeWidth="1.2" />
+            {/* Spatial query radius */}
+            <circle cx="132" cy="108" r="48" fill="rgba(239,35,60,0.10)" stroke="rgba(239,35,60,0.55)" strokeDasharray="4 3" />
+            <circle cx="132" cy="108" r="22" fill="rgba(239,35,60,0.22)" />
+            {/* FIR incident markers */}
+            {[
+              [118, 96],
+              [148, 102],
+              [132, 124],
+              [92, 138],
+              [176, 82],
+            ].map(([cx, cy], idx) => (
+              <circle
+                key={idx}
+                cx={cx}
+                cy={cy}
+                r={idx < 3 ? 4.2 : 3}
+                fill={idx < 3 ? '#EF233C' : '#FF8A65'}
+                stroke="#FFFFFF"
+                strokeWidth="1.2"
+              />
+            ))}
+            <rect x="34" y="28" width="96" height="18" rx="4" fill="rgba(0,0,0,0.65)" stroke="rgba(255,255,255,0.12)" />
+            <text x="42" y="40" fill="#E4E4E7" fontSize="7.5" fontWeight="700" fontFamily="var(--font-sans)">
+              LEAFLET GIS · FIR
+            </text>
+
+            {/* Right Agentic AI Stack */}
+            <rect x="256" y="18" width="140" height="52" rx="8" fill="rgba(239,35,60,0.14)" stroke="rgba(239,35,60,0.44)" />
+            <text x="268" y="37" fill="#FCA5A5" fontSize="7.5" fontWeight="700" fontFamily="var(--font-sans)">SPATIAL NL QUERY</text>
+            <text x="268" y="55" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="var(--font-sans)">Multi-Agent AI</text>
+
+            <rect x="256" y="82" width="140" height="54" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" />
+            <text x="268" y="102" fill="#A1A1AA" fontSize="7.5" fontFamily="var(--font-sans)">AUTOMATION</text>
+            <text x="268" y="120" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="var(--font-sans)">FIR Summary</text>
+
+            <rect x="256" y="148" width="140" height="54" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" />
+            <text x="268" y="168" fill="#A1A1AA" fontSize="7.5" fontFamily="var(--font-sans)">GOVERNANCE</text>
+            <text x="268" y="186" fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="var(--font-sans)">RBAC Audit Logs</text>
+          </svg>
+        </div>
+      );
+
     case 'superstore':
       return (
         <div

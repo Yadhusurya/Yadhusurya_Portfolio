@@ -54,6 +54,21 @@ export function filterProjects(
   return projects.filter((project) => project.category === category);
 }
 
+export function paginateProjects(
+  projects: readonly ProjectItem[],
+  category: ProjectCategory,
+  showAll: boolean,
+  previewLimit = 5
+): { items: ProjectItem[]; totalMatching: number; hasMore: boolean } {
+  const matching = filterProjects(projects, category);
+  const items = showAll ? matching : matching.slice(0, previewLimit);
+  return {
+    items,
+    totalMatching: matching.length,
+    hasMore: matching.length > items.length,
+  };
+}
+
 export function filterCertifications(
   certifications: readonly CertificationItem[],
   category: CertificationCategory,
